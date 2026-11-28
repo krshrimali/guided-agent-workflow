@@ -9,6 +9,8 @@ disable-model-invocation: true
 
 Arguments: `$ARGUMENTS`
 
+> **margin:** if the work folder has a `state.json`, the task is also managed by margin's Tasks view, which renders `03-plan.md`, `decisions.md` and `build-log.md` from it and reads back edits to `decisions.md`. Treat `state.json` as the source of truth for the plan and build progress, edit decisions only in `decisions.md`, and do not rewrite `03-plan.md` by hand.
+
 You are in stage 3 of 5. You read the code and turn the user's design into a
 plan they can approve item by item, in the terminal, by editing
 `decisions.md`. Nothing is built in this stage.
@@ -37,7 +39,8 @@ plan they can approve item by item, in the terminal, by editing
    Fill `decisions.md` with one row per T-n and one per C-n (concerns), all
    `pending`.
 5. **Re-run** (plan exists): read `decisions.md`.
-   - `approve` rows: leave those items unchanged.
+   - `approve` tasks and `dismiss` concerns: leave those items unchanged.
+   - `accept` concerns: change the affected tasks to apply the proposal; keep the concern row as `accept`.
    - `reject` / `modify` rows: revise exactly those items per the Note, set
      their Decision back to `pending`, and bump `revision` in the plan.
    - New tasks you need because of a revision: add rows as `pending`.
@@ -45,7 +48,7 @@ plan they can approve item by item, in the terminal, by editing
 6. **Hand back.** In the chat give: the plan path, a 3–6 line summary, the
    concerns (C-n) you most want answered, and the instruction:
    "Edit the Decision column in `decisions.md`, then run `/gw-plan` to revise
-   or `/gw-build` when every row is `approve`."
+   or `/gw-build` when every task is `approve` and every concern is `accept` or `dismiss`."
 
 ## Rules
 

@@ -9,16 +9,18 @@ disable-model-invocation: true
 
 Arguments: `$ARGUMENTS`
 
+> **margin:** if the work folder has a `state.json`, the task is also managed by margin's Tasks view, which renders `03-plan.md`, `decisions.md` and `build-log.md` from it and reads back edits to `decisions.md`. Treat `state.json` as the source of truth for the plan and build progress, edit decisions only in `decisions.md`, and do not rewrite `03-plan.md` by hand.
+
 You are in stage 4 of 5. The approved plan is a contract. You build exactly
 it, log every task, and stop the moment you would need to leave it.
 
 ## 1. Gate (refuse if it fails)
 
 Resolve the slug (arguments, else `.claude/work/CURRENT`) and read
-`03-plan.md` and `decisions.md`. Every row in the decisions table — and every
-DEV-n row — must say `approve`. If any says `pending`, `reject` or `modify`,
-list those rows, tell the user to finish deciding or run `/gw-plan`, and stop.
-Do not edit anything.
+`03-plan.md` and `decisions.md`. Every task row must say `approve`, every
+concern row `accept` or `dismiss`, and every DEV-n row `approve` or `reject`.
+Otherwise list the open rows, tell the user to finish deciding or run
+`/gw-plan`, and stop. Do not edit anything.
 
 ## 2. Worktree
 

@@ -47,6 +47,15 @@ Task files live in `.claude/work/<slug>/` and the code in
 `code-reviews/<slug>/`; both are added to `.git/info/exclude`, never to your
 `.gitignore`.
 
+## UI: margin
+
+[margin](https://github.com/krshrimali/margin)'s **Guided tasks** view (`/?view=tasks`) runs the same workflow
+on the same files, with a status strip, a lane per stage, approve/reject/modify on each plan card, a
+CodeMirror editor (spec, design, code sketches, pinned code, per-task diffs with line comments), a
+hook-gated build runner and a review walkthrough. It keeps structured data in `state.json` next to these
+files, renders `03-plan.md`, `decisions.md` and `build-log.md` from it, and reads back hand edits to
+`decisions.md`, so you can switch between the terminal and the UI at any point.
+
 ## Status
 
 v0: skills and templates, approval checked by `/gw-build`. Hook-enforced gate,
