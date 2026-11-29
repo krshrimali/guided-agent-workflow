@@ -3,9 +3,15 @@
 Five stages. You own the first two and the approval; the agent reasons, builds
 and reports. Nothing is built until every plan item is approved.
 
+The agent can also draft the first two for you: it never writes your spec or
+design directly, it writes a `*.proposed.md` beside it, and nothing changes
+until you accept it (after editing or reverting any part).
+
 ```
 1. /gw-spec    you write   problem + acceptance criteria (AC-n)        gate: you set status: ready
+               agent       proposes a revision -> 01-spec.proposed.md -> /gw-spec accept | discard
 2. /gw-design  you write   hypothesis, approach, choices (D-n), practice gate: you set status: ready
+               or agent    /gw-design draft -> 02-design.proposed.md -> /gw-design accept | discard
 3. /gw-plan    agent       maps D-n onto code, concerns (C-n), tasks (T-n)
                            -> you edit decisions.md: approve / reject / modify
                            -> /gw-plan again revises only rejected/modified items
@@ -24,6 +30,7 @@ and reports. Nothing is built until every plan item is approved.
   <slug>/
     01-spec.md         AC-n                     (you)
     02-design.md       D-n                      (you)
+    0x-*.proposed.md   the agent's revision of a doc, until you accept or discard it
     03-plan.md         C-n, R-n, T-n, coverage  (agent)
     decisions.md       approve/reject/modify per T-n, C-n, DEV-n  (you)
     build-log.md       one section per T-n      (agent)

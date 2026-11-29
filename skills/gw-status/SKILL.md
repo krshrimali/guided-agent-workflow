@@ -15,7 +15,7 @@ Read-only. Resolve the slug (arguments, else `.claude/work/CURRENT` in the
 main checkout root; no slug → list the folders in `.claude/work/`). Then
 report, in at most 8 lines:
 
-- spec and design `status`;
+- spec and design `status`, and any `*.proposed.md` waiting for `accept` or `discard`;
 - plan `revision`, and counts of decisions by value (approve / pending /
   reject / modify), including DEV-n rows;
 - tasks ticked ✅ out of total;

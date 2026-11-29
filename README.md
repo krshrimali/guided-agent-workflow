@@ -7,7 +7,9 @@ what it did, task by task, before you raise the PR.
 
 ```
 /gw-spec    -> you: problem + acceptance criteria
+               agent: proposes a revised spec; you accept or discard it
 /gw-design  -> you: hypothesis, approach, design choices, code practice
+               or /gw-design draft: the agent proposes one for you to review
 /gw-plan    -> agent: maps your design onto the code, proposes tasks
                you: approve / reject / modify each item in decisions.md
 /gw-build   -> agent: builds approved tasks in a review worktree, logs each one
@@ -35,8 +37,10 @@ Start a new Claude Code session in your repo afterwards.
 ```text
 /gw-spec fix-wrap-cursor Cursor jumps to column 0 when soft-wrap toggles
    ... fill .claude/work/fix-wrap-cursor/01-spec.md, set status: ready
-/gw-spec                      # agent reviews your ACs for testability
+/gw-spec                      # agent reviews your ACs, writes 01-spec.proposed.md
+/gw-spec accept               # take its revision (after editing it if you like)
 /gw-design                    # fill 02-design.md, set status: ready
+/gw-design draft              # ...or let the agent propose one, then accept/discard
 /gw-plan                      # agent writes 03-plan.md + decisions.md
    ... edit decisions.md: approve / reject / modify
 /gw-plan                      # revises only what you rejected or modified
